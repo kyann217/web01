@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Icon -->
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet">
+</head>
+<body class="min-h-screen flex items-center justify-center bg-gradient-to-br from-blue-600 to-indigo-700 font-sans">
+  <section class="w-full max-w-md bg-white p-8 rounded-2xl shadow-2xl">
+<!-- Title -->
+<h2 class="text-3xl font-bold text-center text-gray-800 mb-2">
+  Welcome Back 👋
+</h2>
+<p class="text-center text-gray-500 mb-8">
+  Please login to your account
+</p>
+
+<!-- Form -->
+<form name="login" onsubmit="return validasiLogin()" class="space-y-6">
+
+  <!-- Username -->
+  <div class="relative">
+    <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-gray-400">
+      person
+    </span>
+    <input
+      type="text"
+      id="username"
+      name="username"
+      placeholder="Username"
+      class="w-full pl-11 pr-4 py-3 rounded-lg border
+      focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-200"
+      required
+    />
+  </div>
+
+  <!-- Password -->
+  <div class="relative">
+    <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-gray-400">
+      lock
+    </span>
+    
+    <input
+      type="password"
+      id="password"
+      name="password"
+      placeholder="Password"
+      class="w-full pl-11 pr-4 py-3 rounded-lg border
+      focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-200"
+      required
+    />
+  </div>
+
+  <!-- Button -->
+  <button
+    type="submit"
+    class="w-full bg-blue-600 hover:bg-blue-500 active:bg-blue-700
+    text-white py-3 rounded-lg font-semibold transition transform hover:-translate-y-0.5"
+  >
+    Login
+  </button>
+  
+
+</form>
+
+<!-- Footer -->
+<p class="text-center text-sm text-gray-500 mt-6">
+  © 2026 BrandKyan
+</p>
+
+  </section>
+  <script>
+    function validasiLogin() {
+        const username = document.getElementById("username").value.trim();
+        const password = document.getElementById("password").value.trim();
+    const users = [
+        {
+            username: "admin",
+            password: "123"
+        }
+    ];
+
+    // Cek apakah username dan password cocok
+    const user = users.find(u => u.username === username && u.password === password);
+    if (user) {
+        alert("Login berhasil!");
+        // Redirect ke halaman utama atau dashboard
+        window.location.href = "data.html"; // Ganti dengan halaman tujuan Anda
+        return false; // Mencegah submit form
+    } else {
+        alert("Username atau password salah!");
+        return false; // Mencegah submit form
+    }
+}
+
+  </script>
+</body>
+</html>
